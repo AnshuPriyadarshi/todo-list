@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -12,6 +12,38 @@
         <button type="submit">Add</button>
     </form>
     <ul id="list"></ul>
+    <script src="script.js"></script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="page-heading">
+        <p class="eyebrow">PLAN • ORGANIZE • ACHIEVE</p>
+        <h1>My To-Do List</h1>
+        <p class="subtitle">One task at a time. Make today count.</p>
+    </header>
+
+    <form onsubmit="handleSubmit(event)">
+        <input
+            type="text"
+            id="task"
+            placeholder="What do you need to do?"
+            aria-label="Enter a task"
+        >
+        <button type="submit">Add</button>
+    </form>
+
+    <ul id="list"></ul>
+
     <script src="script.js"></script>
 </body>
 </html>

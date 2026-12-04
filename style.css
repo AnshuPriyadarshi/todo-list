@@ -15,6 +15,9 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
 
     background: linear-gradient(
         -45deg,
@@ -28,7 +31,65 @@ body {
     animation: gradientMove 12s ease infinite;
 }
 
-/* Background animation */
+/* ===== DECORATIVE BACKGROUND WORDS ===== */
+body::before,
+body::after {
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+    color: rgba(190, 220, 255, 0.055);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+}
+
+body::before {
+    content: "TO-DO  •  PLAN  •  FOCUS  •  CREATE  •  ";
+    top: 13%;
+    left: -8%;
+    font-size: clamp(42px, 8vw, 110px);
+    transform: rotate(-12deg);
+}
+
+body::after {
+    content: "ONE TASK AT A TIME  •  YOU'VE GOT THIS  •  ";
+    right: -12%;
+    bottom: 13%;
+    font-size: clamp(26px, 5vw, 66px);
+    transform: rotate(-12deg);
+}
+
+/* ===== CONTENT LAYER ===== */
+.page-heading,
+form,
+ul#list {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== PAGE HEADING ===== */
+.page-heading {
+    text-align: center;
+    margin-bottom: 24px;
+    animation: fadeDown 0.8s ease;
+}
+
+.page-heading .eyebrow {
+    color: #67e8f9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    margin-bottom: 9px;
+}
+
+.page-heading .subtitle {
+    color: #b9c5e6;
+    font-size: 14px;
+    margin-top: -14px;
+}
+
+/* ===== BACKGROUND ANIMATION ===== */
 @keyframes gradientMove {
     0% {
         background-position: 0% 50%;
@@ -56,7 +117,7 @@ h1 {
     animation: fadeDown 0.8s ease;
 }
 
-/* Heading animation */
+/* ===== HEADING ANIMATION ===== */
 @keyframes fadeDown {
     from {
         opacity: 0;
@@ -192,7 +253,7 @@ ul#list li {
     animation: taskAppear 0.5s ease both;
 }
 
-/* Task hover animation */
+/* ===== TASK HOVER ===== */
 ul#list li:hover {
     background: #24294a;
 
@@ -203,7 +264,7 @@ ul#list li:hover {
     box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
 }
 
-/* New task animation */
+/* ===== NEW TASK ANIMATION ===== */
 @keyframes taskAppear {
     from {
         opacity: 0;
@@ -233,6 +294,10 @@ ul#list li:hover {
 @media (max-width: 480px) {
     h1 {
         font-size: 30px;
+    }
+
+    .page-heading .subtitle {
+        font-size: 13px;
     }
 
     form {
