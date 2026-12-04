@@ -1,0 +1,267 @@
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    background: linear-gradient(
+        -45deg,
+        #090b1c,
+        #17103b,
+        #102c46,
+        #090b1c
+    );
+
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+/* Background animation */
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ===== HEADING ===== */
+h1 {
+    color: #ffffff;
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+
+    text-shadow: 0 0 15px #06b6d4;
+
+    animation: fadeDown 0.8s ease;
+}
+
+/* Heading animation */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== FORM ===== */
+form {
+    width: 100%;
+    max-width: 500px;
+
+    display: flex;
+    gap: 12px;
+
+    padding: 25px;
+
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px 18px 0 0;
+
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.3);
+
+    animation: fadeUp 0.8s ease;
+}
+
+/* ===== INPUT ===== */
+input[type="text"] {
+    flex: 1;
+    min-width: 0;
+
+    padding: 14px 16px;
+
+    background: #171a31;
+    color: white;
+
+    border: 2px solid #34385a;
+    border-radius: 10px;
+
+    font-size: 16px;
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+input[type="text"]::placeholder {
+    color: #9299b8;
+}
+
+input[type="text"]:focus {
+    border-color: #06b6d4;
+
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+
+    transform: scale(1.02);
+}
+
+/* ===== ADD BUTTON ===== */
+button[type="submit"] {
+    padding: 14px 22px;
+
+    background: linear-gradient(135deg, #06b6d4, #6366f1);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-3px) scale(1.04);
+
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+}
+
+button[type="submit"]:active {
+    transform: scale(0.95);
+}
+
+/* ===== TODO LIST ===== */
+ul#list {
+    width: 100%;
+    max-width: 500px;
+
+    list-style: none;
+
+    padding: 0 25px 25px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: none;
+
+    border-radius: 0 0 18px 18px;
+
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== TASK ITEMS ===== */
+ul#list li {
+    padding: 16px 18px;
+    margin-top: 12px;
+
+    background: #171a31;
+    color: #e5e7eb;
+
+    border: 1px solid #34385a;
+    border-left: 4px solid #06b6d4;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    overflow-wrap: anywhere;
+
+    transition: all 0.3s ease;
+
+    animation: taskAppear 0.5s ease both;
+}
+
+/* Task hover animation */
+ul#list li:hover {
+    background: #24294a;
+
+    border-left-color: #818cf8;
+
+    transform: translateX(6px);
+
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+}
+
+/* New task animation */
+@keyframes taskAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===== FORM ANIMATION ===== */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 30px;
+    }
+
+    form {
+        padding: 18px;
+        gap: 8px;
+    }
+
+    ul#list {
+        padding: 0 18px 18px;
+    }
+
+    input[type="text"] {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    button[type="submit"] {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
